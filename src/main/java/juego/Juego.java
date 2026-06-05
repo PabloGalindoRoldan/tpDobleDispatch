@@ -1,23 +1,28 @@
 package juego;
 
+import java.util.Map;
 import java.util.Random;
 import java.util.Scanner;
 
 public class Juego {
     // Opciones posibles
-    private String[] opciones = {"piedra", "papel", "tijera"};
+    private Map<String, ElementoDeJuego> mapaOpciones = Map.of(
+        "piedra", new Piedra(),
+        "papel", new Papel(),
+        "tijera", new Tijera()
+    );
     // Crear un objeto Scanner para leer la entrada del usuario
     private Scanner scanner = new Scanner(System.in);
 
     public void iniciar() {
         boolean continuar = true;
         while (continuar) {
-            String eleccionUsuario = elegirElementoUsuario(scanner);
-            String eleccionComputadora = elegirElementoComputadora(opciones);
+            ElementoDeJuego eleccionUsuario = elegirElementoUsuario(scanner);
+            ElementoDeJuego eleccionComputadora = elegirElementoComputadora();
 
             // Mostrar las elecciones de ambos jugadores
-            System.out.println("Tu elección: " + eleccionUsuario);
-            System.out.println("Elección de la computadora: " + eleccionComputadora);
+            System.out.println("Tu elección: " + eleccionUsuario.getClass().getSimpleName());
+            System.out.println("Elección de la computadora: " + eleccionComputadora.getClass().getSimpleName());
 
             // Mostrar el resultado
             System.out.println(new Jugada().jugar(eleccionUsuario, eleccionComputadora));
@@ -29,19 +34,24 @@ public class Juego {
         scanner.close();
     }
 
-    private String elegirElementoUsuario(Scanner scanner) {
-        // Solicitar al usuario que ingrese su elección
-        System.out.println("Elige una opción: piedra, papel o tijera");
-        String eleccion = scanner.nextLine().toLowerCase();
-        return eleccion;
+    private ElementoDeJuego elegirElementoUsuario(Scanner scanner) {
+        // Solicitar al usuario que ingrese su elección y devolver el Elemento correspondiente
+        while (true) {
+            System.out.println("Elige una opción: piedra, papel o tijera");
+            String eleccion = scanner.nextLine().toLowerCase().trim();
+            if (mapaOpciones.containsKey(eleccion)) {
+                return mapaOpciones.get(eleccion);
+            }
+            System.out.println("Opción no válida. Intenta nuevamente.");
+        }
     }
 
-    private String elegirElementoComputadora(String[] opciones) {
-        // Crear un objeto Random para generar la elección de la computadora
+    private ElementoDeJuego elegirElementoComputadora() {
+        // Elegir aleatoriamente un valor del mapa
         Random random = new Random();
-        // Generar la elección de la computadora
-        int indice = random.nextInt(3);
-        return opciones[indice];
+        Object[] valores = mapaOpciones.values().toArray();
+        int indice = random.nextInt(valores.length);
+        return (ElementoDeJuego) valores[indice];
     }
 
     private boolean preguntarSiQueremosContinuar() {

@@ -8,17 +8,27 @@ public class Jugada {
     public static final String PERDISTE = "¡Perdiste!";
     public static final String EMPATE = "¡Es un empate!";
 
-    public String jugar(String eleccionUsuario, String eleccionComputadora) {
+    public String jugar(ElementoDeJuego eleccionUsuario, ElementoDeJuego eleccionComputadora) {
         String resultado;
-        if (eleccionUsuario.equals(eleccionComputadora)) {
-            resultado = EMPATE;
-        } else if ((eleccionUsuario.equals(PIEDRA) && eleccionComputadora.equals(TIJERA)) ||
-                (eleccionUsuario.equals(PAPEL) && eleccionComputadora.equals(PIEDRA)) ||
-                (eleccionUsuario.equals(TIJERA) && eleccionComputadora.equals(PAPEL))) {
+        if (eleccionUsuario.leGanaA(eleccionComputadora)) {
             resultado = GANASTE;
-        } else {
+        } else if (eleccionComputadora.leGanaA(eleccionUsuario)) {
             resultado = PERDISTE;
+        } else {
+            resultado = EMPATE;
         }
         return resultado;
+    }
+
+    // Overload to accept the string constants used in tests
+    public String jugar(String eleccionUsuario, String eleccionComputadora) {
+        return jugar(toElemento(eleccionUsuario), toElemento(eleccionComputadora));
+    }
+
+    private ElementoDeJuego toElemento(String nombre) {
+        if (PIEDRA.equalsIgnoreCase(nombre)) return new Piedra();
+        if (PAPEL.equalsIgnoreCase(nombre)) return new Papel();
+        if (TIJERA.equalsIgnoreCase(nombre)) return new Tijera();
+        throw new IllegalArgumentException("Opción inválida: " + nombre);
     }
 }

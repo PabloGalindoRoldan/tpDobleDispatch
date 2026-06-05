@@ -24,4 +24,9 @@ public class EmpleadoRegular implements Empleado {
     public Cargo cargo() {
         return this.cargo;
     }
+
+    @Override
+    public TipoCargo tipoCargo() {
+        return null;
+    }
 }

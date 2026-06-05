@@ -1,11 +1,14 @@
 package scrum;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class TareaCompleja implements ItemDeProyecto {
     public static final String VALIDA_HISTORIA = "Solo tareas de desarrollo se permiten en una historia de usuario";
     public static final String VALIDA_EPICA = "Solo spikes se permiten en una epica";
     public static final String VALIDA_TAREA_COMPLEJA = "No puede crear TS o Spike como Tarea Compleja";
+    public static final String ITEM_INVALIDO = "No se puede agregar este tipo de item";
+
     private List<ItemDeProyecto> items;
     private int horasEstimadas;
     private TipoTarea tipoTarea;
@@ -16,18 +19,20 @@ public class TareaCompleja implements ItemDeProyecto {
         }
         this.horasEstimadas = horasEstimadas;
         this.tipoTarea = tipoTarea;
+        this.items = new ArrayList<>();
     }
 
     public void agregarItem(ItemDeProyecto item) {
-        //Una historia de usuario solo puede tener tareas de desarrollo
-        //Una Epica solo puede tener Apikes
-        if (this.tipoTarea.equals(TipoTarea.HISTORIA_USUARIO)
-                && !item.tipoTarea().equals(TipoTarea.TAREA_DESARROLLO)) {
-            throw new RuntimeException(VALIDA_HISTORIA);
-        }
-        if (this.tipoTarea.equals(TipoTarea.EPICA)
-                && !item.tipoTarea().equals(TipoTarea.SPIKE)) {
-            throw new RuntimeException(VALIDA_EPICA);
+        // Validación usando double dispatch
+        if (!this.tipoTarea.puedeContener(item)) {
+            // Mensaje de error específico según el tipo de contenedor
+            if (this.tipoTarea.equals(TipoTarea.HISTORIA_USUARIO)) {
+                throw new RuntimeException(VALIDA_HISTORIA);
+            } else if (this.tipoTarea.equals(TipoTarea.EPICA)) {
+                throw new RuntimeException(VALIDA_EPICA);
+            } else {
+                throw new RuntimeException(ITEM_INVALIDO);
+            }
         }
 
         this.items.add(item);

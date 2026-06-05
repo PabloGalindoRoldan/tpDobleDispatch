@@ -5,11 +5,25 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="d582e806-a210-4a49-935b-752eed3ec0e0" name="Changes" comment="">
-      <change afterPath="$PROJECT_DIR$/.idea/copilot.data.migration.ask2agent.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/misc.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/misc.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/vcs.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/vcs.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/pom.xml" beforeDir="false" afterPath="$PROJECT_DIR$/pom.xml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/juego/ElementoDeJuego.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/juego/Papel.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/juego/Piedra.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/juego/Tijera.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/laserX/Director.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/laserX/Junior.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/laserX/MandoMedio.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/src/main/java/laserX/TipoCargo.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/juego/Juego.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/juego/Juego.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/juego/Jugada.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/juego/Jugada.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/laserX/Cargo.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/laserX/Cargo.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/laserX/Empleado.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/laserX/Empleado.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/laserX/EmpleadoJerarquico.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/laserX/EmpleadoJerarquico.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/laserX/EmpleadoRegular.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/laserX/EmpleadoRegular.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/scrum/TareaCompleja.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/scrum/TareaCompleja.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/scrum/TipoTarea.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/scrum/TipoTarea.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/laserx/EmpleadoTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/laserx/EmpleadoTest.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/test/java/scrum/ProyectoTest.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/test/java/scrum/ProyectoTest.java" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -19,27 +33,38 @@
   <component name="CopilotPersistence">
     <persistenceIdMap>
       <entry key="_/home/enrique/workspaces/oop2-ejercicios-doubledispatch/src/main" value="3BIxyrKXuXuArkcQyUU9JSLhHNG" />
+      <entry key="_C:/Users/Lightning/IdeaProjects/oop2-ejercicios-doubledispatch" value="3EgxXpFL0jf5KN71t48xnPbzFg2" />
     </persistenceIdMap>
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Class" />
+      </list>
+    </option>
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
-  <component name="GitHubPullRequestSearchHistory"><![CDATA[{
-  "lastFilter": {
-    "state": "OPEN",
-    "assignee": "enriquemolinari"
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;enriquemolinari&quot;
   }
-}]]></component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/enriquemolinari/oop2-ejercicios-doubledispatch",
-    "accountId": "f0dfc563-11d8-4aa4-8887-77f436becec6"
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/enriquemolinari/oop2-ejercicios-doubledispatch&quot;,
+    &quot;accountId&quot;: &quot;f0dfc563-11d8-4aa4-8887-77f436becec6&quot;
   }
-}]]></component>
-  <component name="ProjectColorInfo"><![CDATA[{
-  "associatedIndex": 7
-}]]></component>
+}</component>
+  <component name="ProjectColorInfo">{
+  &quot;associatedIndex&quot;: 7
+}</component>
   <component name="ProjectId" id="3BIxyrKXuXuArkcQyUU9JSLhHNG" />
+  <component name="ProjectLevelVcsManager">
+    <ConfirmationsSetting value="2" id="Add" />
+  </component>
   <component name="ProjectViewState">
     <option name="autoscrollFromSource" value="true" />
     <option name="hideEmptyMiddlePackages" value="true" />
@@ -49,6 +74,7 @@
   "keyToString": {
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
+    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
     "RunOnceActivity.git.unshallow": "true",
     "SHARE_PROJECT_CONFIGURATION_FILES": "true",
     "git-widget-placeholder": "main",
@@ -74,7 +100,7 @@
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
-        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.31033.145" />
+        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.32098.37" />
       </set>
     </attachedChunks>
   </component>
